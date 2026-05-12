@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trips & Countries</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-stone-800 bg-stone-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="logo font-display text-xl font-bold tracking-tight">
+        Trips<span class="text-amber-400">&</span>Countries
+      </a>
+      <div class="flex items-center gap-6 text-sm font-medium text-stone-400">
+        <a href="index.html" class="nav-link hover:text-stone-100 transition-colors">Explorar</a>
+        <a href="pages/favorites.html" class="nav-link hover:text-stone-100 transition-colors">Favoritos</a>
+        <a href="pages/compare.html" class="nav-link hover:text-stone-100 transition-colors">Comparar</a>
+        <span id="sse-badge" class="hidden items-center gap-1.5 text-xs text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Live
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="pt-32 pb-16 px-6 max-w-7xl mx-auto">
+    <!-- Banner SSE -->
+    <div id="sse-banner" class="hidden mb-10 px-5 py-3 rounded-xl border border-amber-400/30 bg-amber-400/5 text-sm text-amber-300 flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse flex-shrink-0"></span>
+      <span id="sse-text">A carregar destaque...</span>
+    </div>
+
+    <p class="text-xs font-medium tracking-widest text-amber-400 uppercase mb-4">Explora o mundo</p>
+    <h1 class="font-display text-5xl md:text-7xl font-extrabold leading-none tracking-tight mb-6">
+      Todos os países.<br /><span class="text-stone-500">em um so lugar!</span>
+    </h1>
+
+    <!-- Pesquisa + Filtro -->
+    <div class="mt-10 flex flex-col sm:flex-row gap-3 max-w-2xl">
+      <div class="relative flex-1">
+        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+        <input id="search-input" type="text" placeholder="Pesquisar país..."
+          class="w-full pl-10 pr-4 py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 transition-colors text-sm" />
+      </div>
+      <select id="region-filter"
+        class="px-4 py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-300 focus:outline-none focus:border-amber-400 transition-colors text-sm cursor-pointer">
+        <option value="">Todas as regiões</option>
+        <option value="Africa">África</option>
+        <option value="Americas">America</option>
+        <option value="Asia">Ásia</option>
+        <option value="Europe">Europa</option>
+        <option value="Oceania">Oceânia</option>
+      </select>
+    </div>
+
+    <p id="results-count" class="mt-4 text-xs text-stone-500"></p>
+  </header>
+
+  <!-- GRID DE PAÍSES -->
+  <main class="max-w-7xl mx-auto px-6 pb-24">
+    <div id="countries-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <!-- Preenchido via JS -->
+    </div>
+
+    <!-- Estado de loading -->
+    <div id="loading" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <div class="skeleton-card rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="skeleton-card rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="skeleton-card rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="skeleton-card rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="skeleton-card rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="skeleton-card rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="skeleton-card rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="skeleton-card rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+    </div>
+
+    <!-- Estado de erro -->
+    <div id="error" class="hidden text-center py-24 text-stone-500">
+      <p class="text-4xl mb-4">⚠️</p>
+      <p class="font-display text-xl">Erro ao carregar países.</p>
+      <p class="text-sm mt-2">Verifica a tua ligação à internet</p>
+      <p class="text-sm mt-2">ou tente de novo!</p>
+    </div>
+
+    <!-- Sem resultados -->
+    <div id="no-results" class="hidden text-center py-24 text-stone-500">
+      <p class="text-4xl mb-4">🔍</p>
+      <p class="font-display text-xl">Nenhum país encontrado.</p>
+      <p class="text-sm mt-2">Tenta outra pesquisa.</p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/sse.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
