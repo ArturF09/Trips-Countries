@@ -4,7 +4,7 @@ Nomes:
 Artur Fontes Guerreiro n:230001100
 João Pedro Baleizão Neto n:230001032
 
-GitHub Pages: https://arturf09.github.io/Trips-Countries/
+GitHub Pages: https://arturf09.github.io/Trips-Countries/WEB
 
 Tema: App de Países e Viagens
 
