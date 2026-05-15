@@ -74,11 +74,46 @@ function renderGrid(countries) {
     `${countries.length} país${countries.length !== 1 ? 'es' : ''} encontrado${countries.length !== 1 ? 's' : ''}`;
 }
 
+//Filtros
+
+function applyFilters() {
+  const query = document.getElementById('search-input').value.trim().toLowerCase();
+  const region = document.getElementById('region-filter').value;
+
+  filteredCountries = allCountries.filter(c => {
+    const matchName = c.name.common.toLowerCase().includes(query) ||
+                      (c.name.official || '').toLowerCase().includes(query);
+    const matchRegion = region === '' || c.region === region;
+    return matchName && matchRegion;
+  });
+
+  renderGrid(filteredCountries);
+}
+
 //Init
 
 async function init() {
   const loading = document.getElementById('loading');
   const error = document.getElementById('error');
+
+  try {
+    allCountries = await fetchAllCountries();
+
+    // Ordena alfabeticamente
+    allCountries.sort((a, b) => a.name.common.localeCompare(b.name.common, 'pt'));
+
+    loading.classList.add('hidden');
+    renderGrid(allCountries);
+
+    // Eventos de pesquisa e filtro
+    document.getElementById('search-input').addEventListener('input', applyFilters);
+    document.getElementById('region-filter').addEventListener('change', applyFilters);
+
+  } catch (err) {
+    console.error(err);
+    loading.classList.add('hidden');
+    error.classList.remove('hidden');
+  }
 }
 
 // Marca link activo na nav
