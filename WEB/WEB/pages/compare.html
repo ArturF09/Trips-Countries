@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparar — Trips & Countries</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-stone-800 bg-stone-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="logo font-display text-xl font-bold tracking-tight">
+        Trips<span class="text-amber-400">&</span>Countries
+      </a>
+      <div class="flex items-center gap-6 text-sm font-medium text-stone-400">
+        <a href="../index.html" class="nav-link hover:text-stone-100 transition-colors">Explorar</a>
+        <a href="favorites.html" class="nav-link hover:text-stone-100 transition-colors">Favoritos</a>
+        <a href="compare.html" class="nav-link active hover:text-stone-100 transition-colors">Comparar</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-28 pb-24 px-6 max-w-6xl mx-auto">
+    <div class="mb-10">
+      <p class="text-xs font-medium tracking-widest text-amber-400 uppercase mb-2">Análise lado a lado</p>
+      <h1 class="font-display text-4xl font-extrabold">Comparador</h1>
+    </div>
+
+    <!-- Seletores -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+      <div>
+        <label class="block text-xs text-stone-500 mb-2 uppercase tracking-wider">País A</label>
+        <input id="search-a" type="text" placeholder="Pesquisar país A..."
+          class="w-full px-4 py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 transition-colors text-sm" />
+        <div id="dropdown-a" class="hidden mt-1 bg-stone-900 border border-stone-700 rounded-xl overflow-hidden max-h-48 overflow-y-auto z-10 relative"></div>
+      </div>
+      <div>
+        <label class="block text-xs text-stone-500 mb-2 uppercase tracking-wider">País B</label>
+        <input id="search-b" type="text" placeholder="Pesquisar país B..."
+          class="w-full px-4 py-3 rounded-xl bg-stone-900 border border-stone-700 text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-400 transition-colors text-sm" />
+        <div id="dropdown-b" class="hidden mt-1 bg-stone-900 border border-stone-700 rounded-xl overflow-hidden max-h-48 overflow-y-auto z-10 relative"></div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="hidden text-center py-16 text-stone-500 text-sm animate-pulse">A carregar...</div>
+
+    <!-- Placeholder -->
+    <div id="placeholder" class="text-center py-24 text-stone-600">
+      <p class="text-5xl mb-4">⚖️</p>
+      <p class="font-display text-xl">Seleciona dois países para comparar.</p>
+    </div>
+
+    <!-- Resultado -->
+    <div id="compare-result" class="hidden">
+
+      <!-- Cards lado a lado -->
+      <div class="grid grid-cols-2 gap-6 mb-10">
+        <div id="card-a" class="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden"></div>
+        <div id="card-b" class="rounded-2xl bg-stone-900 border border-stone-800 overflow-hidden"></div>
+      </div>
+
+      <!-- Tabela de comparação -->
+      <div class="rounded-2xl border border-stone-800 overflow-hidden mb-10">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-stone-800 bg-stone-900/50">
+              <th class="text-left px-6 py-3 text-stone-500 font-medium w-1/3">Métrica</th>
+              <th id="th-a" class="text-left px-6 py-3 text-amber-400 font-display font-bold w-1/3"></th>
+              <th id="th-b" class="text-left px-6 py-3 text-sky-400 font-display font-bold w-1/3"></th>
+            </tr>
+          </thead>
+          <tbody id="compare-table" class="divide-y divide-stone-800"></tbody>
+        </table>
+      </div>
+
+      <!-- Gráfico -->
+      <div class="rounded-2xl bg-stone-900 border border-stone-800 p-6">
+        <h2 class="font-display text-lg font-bold mb-6 text-stone-300">Comparação visual</h2>
+        <canvas id="compare-chart" height="120"></canvas>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/favorites.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

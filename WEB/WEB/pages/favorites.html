@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favoritos — Trips & Countries</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen">
+
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-stone-800 bg-stone-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="../index.html" class="logo font-display text-xl font-bold tracking-tight">
+        Trips<span class="text-amber-400">&</span>Countries
+      </a>
+      <div class="flex items-center gap-6 text-sm font-medium text-stone-400">
+        <a href="../index.html" class="nav-link hover:text-stone-100 transition-colors">Explorar</a>
+        <a href="favorites.html" class="nav-link active hover:text-stone-100 transition-colors">Favoritos</a>
+        <a href="compare.html" class="nav-link hover:text-stone-100 transition-colors">Comparar</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-28 pb-24 px-6 max-w-7xl mx-auto">
+    <div class="flex items-baseline justify-between mb-10">
+      <div>
+        <p class="text-xs font-medium tracking-widest text-amber-400 uppercase mb-2">A tua lista</p>
+        <h1 class="font-display text-4xl font-extrabold">Favoritos</h1>
+      </div>
+      <button id="btn-clear" class="hidden text-sm text-stone-500 hover:text-red-400 transition-colors">
+        Limpar tudo
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <div class="rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+      <div class="rounded-2xl h-52 bg-stone-900 animate-pulse"></div>
+    </div>
+
+    <!-- Vazio -->
+    <div id="empty" class="hidden text-center py-32 text-stone-500">
+      <p class="text-5xl mb-5">★</p>
+      <p class="font-display text-2xl mb-2">Ainda sem favoritos.</p>
+      <p class="text-sm mb-8">Explora os países e clica na estrela para guardar.</p>
+      <a href="../index.html" class="px-5 py-2.5 rounded-xl bg-amber-400 text-stone-950 text-sm font-medium hover:bg-amber-300 transition-colors">
+        Explorar países
+      </a>
+    </div>
+
+    <!-- Grid -->
+    <div id="favorites-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/favorites.js"></script>
+  <script src="favorites.js"></script>
+</body>
+</html>
